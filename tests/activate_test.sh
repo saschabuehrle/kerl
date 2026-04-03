@@ -6,11 +6,10 @@ expected_env() {
     DIR="$1"
     OLD="$2"
     BLD="$3"
-    grep "$OLD" -wv -e PATH -e MANPATH -e REBAR_CACHE_DIR -e REBAR_PLT_DIR
+    grep "$OLD" -wv -e PATH -e MANPATH -e REBAR_PLT_DIR
     cat - <<EOT
 _KERL_ACTIVE_DIR=$DIR
 ERL_AFLAGS=-kernel shell_history enabled
-REBAR_CACHE_DIR=$DIR/.cache/rebar3
 REBAR_PLT_DIR=$DIR
 EOT
     if [ -n "$MANPATH" ]; then
@@ -47,11 +46,6 @@ test_it() {
     if [ "$variant" = rebar_plt ]; then
         REBAR_PLT_DIR="plt dir"
         export REBAR_PLT_DIR
-    fi
-
-    if [ "$variant" = rebar_cache ]; then
-        REBAR_CACHE_DIR="cache dir"
-        export REBAR_CACHE_DIR
     fi
 
     env | grep -wv PS1 | sort >/tmp/env_old
@@ -133,7 +127,6 @@ run_test() {
     test_it foo boo "foo dir"
     test_it foo boo "foo dir" alter_manpath
     test_it foo boo "foo dir" rebar_plt
-    test_it foo boo "foo dir" rebar_cache
     test_it foo boo foo_dir enable_prompt
     test_it foo boo "foo dir" enable_prompt
     test_it foo "boo build" "foo dir" enable_prompt

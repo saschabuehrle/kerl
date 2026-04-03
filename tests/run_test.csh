@@ -12,8 +12,6 @@ set directory = $argv[3]
 
 ./tests/test_it.csh foo boo "foo dir" alter_manpath
 ./tests/test_it.csh foo boo "foo dir" rebar_plt
-./tests/test_it.csh foo boo "foo dir" rebar_cache
-
 ./tests/test_it.csh foo boo foo_dir enable_prompt
 ./tests/test_it.csh foo boo "foo dir" enable_prompt
 ./tests/test_it.csh foo "boo build" "foo dir" enable_prompt

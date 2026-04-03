@@ -3,8 +3,7 @@
 set DIR = "$argv[1]"
 set OLD = "$argv[2]"
 
-grep "$OLD" -wv -e PATH -e MANPATH -e REBAR_CACHE_DIR -e REBAR_PLT_DIR
-echo "REBAR_CACHE_DIR=$DIR/.cache/rebar3"
+grep "$OLD" -wv -e PATH -e MANPATH -e REBAR_PLT_DIR
 echo "REBAR_PLT_DIR=$DIR"
 
 if ( $?MANPATH ) then

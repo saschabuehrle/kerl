@@ -3,11 +3,10 @@
 function expected_env
     set -f DIR $argv[1]
     set -f OLD $argv[2]
-    cat "$OLD" |grep -wv -e PATH -e MANPATH -e REBAR_CACHE_DIR -e REBAR_PLT_DIR
+    cat "$OLD" |grep -wv -e PATH -e MANPATH -e REBAR_PLT_DIR
     echo "\
 _KERL_ACTIVE_DIR=$DIR
 _KERL_MANPATH_REMOVABLE=$DIR/lib/erlang/man $DIR/man
-REBAR_CACHE_DIR=$DIR/.cache/rebar3
 REBAR_PLT_DIR=$DIR\
 "
     if test -n "$MANPATH"
@@ -41,10 +40,6 @@ function test_it
 
     if test "$variant" = rebar_plt
         set -x REBAR_PLT_DIR "plt dir"
-    end
-
-    if test "$variant" = rebar_cache
-        set -x REBAR_CACHE_DIR "cache dir"
     end
 
     if test "$variant" = enable_prompt
@@ -113,7 +108,6 @@ function run_test
     test_it foo boo "foo dir"
     test_it foo boo "foo dir" alter_manpath
     test_it foo boo "foo dir" rebar_plt
-    test_it foo boo "foo dir" rebar_cache
     test_it foo boo "foo dir" enable_prompt
     test_it foo "boo build" "foo dir" enable_prompt
 end

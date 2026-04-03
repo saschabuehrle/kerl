@@ -1424,13 +1424,6 @@ else
 fi
 REBAR_PLT_DIR="$directory"
 
-if [ -n "\${REBAR_CACHE_DIR+x}" ]; then
-    add_cleanup "REBAR_CACHE_DIR=\"\$REBAR_CACHE_DIR\""
-else
-    add_cleanup "unset REBAR_CACHE_DIR"
-fi
-REBAR_CACHE_DIR="$directory/.cache/rebar3"
-
 # https://twitter.com/mononcqc/status/877544929496629248
 _KERL_KERNEL_HISTORY=\$(echo "\$ERL_AFLAGS" | \\grep 'kernel shell_history' || true)
 if [ -z "\$_KERL_KERNEL_HISTORY" ]; then
@@ -1569,13 +1562,6 @@ else
 end
 set -x REBAR_PLT_DIR "$directory"
 
-if set -q REBAR_CACHE_DIR
-    set -p _KERL_CLEANUP "set -x REBAR_CACHE_DIR \"\$REBAR_CACHE_DIR\";"
-else
-    set -p _KERL_CLEANUP "set -e REBAR_CACHE_DIR;"
-end
-set -x REBAR_CACHE_DIR "$directory/.cache/rebar3"
-
 if test -f "$KERL_CONFIG.fish"
     source "$KERL_CONFIG.fish"
 end
@@ -1647,13 +1633,6 @@ set _KERL_CLEANUP = ""
 
 set _KERL_ACTIVE_DIR = "$directory"
 add_cleanup unset _KERL_ACTIVE_DIR
-
-if ( \$?REBAR_CACHE_DIR ) then
-    add_cleanup setenv REBAR_CACHE_DIR \$REBAR_CACHE_DIR
-else
-    add_cleanup unsetenv REBAR_CACHE_DIR
-endif
-setenv REBAR_CACHE_DIR "$directory/.cache/rebar3"
 
 if ( \$?REBAR_PLT_DIR ) then
     add_cleanup setenv REBAR_PLT_DIR \$REBAR_PLT_DIR

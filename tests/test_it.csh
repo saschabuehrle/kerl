@@ -18,10 +18,6 @@ if ( "$var" == rebar_plt ) then
     set REBAR_PLT_DIR = "plt dir"
 endif
 
-if ( "$var" == rebar_cache ) then
-    set REBAR_CACHE_DIR = "cache dir"
-endif
-
 ./tests/dump_env.csh "$bld" "$dir" "$var"
 
 diff /tmp/exp_prompt /tmp/act_prompt
